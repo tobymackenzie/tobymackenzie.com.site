@@ -49,5 +49,12 @@ class TMSite{
 				throw new Exception("Installing project dependencies failed");
 			}
 		}
+
+		$dataPath = $projectPath . '/data';
+		//--make sure we have data folder
+		if(!file_exists($dataPath)){
+			echo "cloning site data\n";
+			passthru("git clone https://github.com/tobymackenzie/tobymackenzie.com.data.git {$dataPath}");
+		}
 	}
 }
