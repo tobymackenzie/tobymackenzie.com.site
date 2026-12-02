@@ -27,6 +27,7 @@ class TMSite{
 		] as $dir){
 			$path = $projectPath . '/' . $dir;
 			if(!file_exists($path)){
+				echo "making var directory: {$path}\n";
 				passthru('mkdir ' . $path);
 			}
 		}
@@ -42,6 +43,7 @@ class TMSite{
 					$composerCommand = 'composer';
 				}
 			}
+			echo "installing dependencies\n";
 			passthru($composerCommand . ' install', $return);
 			if($return !== 0){
 				throw new Exception("Installing project dependencies failed");
