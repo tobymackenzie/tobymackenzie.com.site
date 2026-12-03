@@ -322,3 +322,68 @@ html{
 		display: none;
 	}
 }
+
+@media print{
+	body, html{
+		background: none !important;
+		display: block;
+		font-size: 10pt;
+	}
+	a--bg{
+		display: none !important;
+	}
+	.a--message{
+		margin-top: 8px;
+		padding-top: 6px;
+	}
+	.card{
+		transform: none;
+	}
+	.cardBack{
+		align-items: flex-end;
+		justify-content: flex-end;
+	}
+	.cardBack .cardItem:nth-child(3){
+		display: none;
+	}
+	.cardBackLogo, h1{
+		font-size: 16pt;
+	}
+	.cardCol1{
+		margin-right: 4px;
+		width: 220px;
+	}
+	.cardCol2{
+		padding: 0;
+	}
+	.cardFace{
+		backface-visibility: visible;
+		height: 2.25in;
+		padding: 0.25in;
+		position: relative;
+		transform: none;
+		visibility: visible;
+		width: 3.75in;
+		/* width and height accommodate bleed */
+	}
+	.cardFlip{
+		display: none;
+	}
+	.cardFront{
+		align-items: center;
+	}
+	.cardItemEtc{
+		display: none;
+	}
+	h1{
+		margin-bottom: 2px;
+	}
+	.p-job-title{
+		display: inline;
+	}
+	.qr-url{
+		bottom: auto;
+		right: 0.3in;
+		top: 1em;
+	}
+}
