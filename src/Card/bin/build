@@ -38,6 +38,27 @@ if(`which rollup`){
 		file_put_contents(JS_DIST_PATH, $jsContent);
 	}
 }
+//---main site assets for holiday, depends on that build
+$incMainScripts = [
+	'aprilFools.js',
+	'snow.js',
+	'halloween.js',
+];
+$mainDistScripts = DIST_PATH . '/../public/_assets/scripts';
+$cardLinkedScripts = DIST_PATH . '/_assets/scripts';
+if(!file_exists($cardLinkedScripts)){
+	shell_exec('mkdir -p ' . escapeshellarg($cardLinkedScripts));
+}
+foreach($incMainScripts as $script){
+	$dest = $cardLinkedScripts . '/' . $script;
+	if(!file_exists($dest)){
+		if(GH_PAGES || !is_dir($mainDistScripts)){
+			file_put_contents($dest, file_get_contents('https://www.tobymackenzie.com/_assets/scripts/' . $script));
+		}else{
+			Files::symlinkRelativelySafely($dest, $mainDistScripts . '/' . $script, PROJECT_PATH);
+		}
+	}
+}
 
 //--build index
 $indexContent = shell_exec('php ' . INDEX_PATH);

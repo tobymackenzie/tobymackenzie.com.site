@@ -3,7 +3,7 @@ import getNow from '../holiday/getNow.js';
 import onday from '../holiday/onday.js';
 
 if(window.Date && document.querySelector){
-	var assetBase = (window.location.host.match(/github\.io|macn\.me$/i) ? '//www.tobymackenzie.com' : '') + '/_assets';
+	var assetBase = '/_assets';
 	var messageEl = document.querySelector('.a--message');
 	var messageAdded = !messageEl;
 	if(messageAdded){
