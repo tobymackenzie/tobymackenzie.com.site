@@ -328,6 +328,9 @@ html{
 		background: none !important;
 		display: block;
 		font-size: 10pt;
+		height: fit-content;
+		padding: 0;
+		width: fit-content;
 	}
 	a--bg{
 		display: none !important;
@@ -385,5 +388,8 @@ html{
 		bottom: auto;
 		right: 0.3in;
 		top: 1em;
+	}
+	.snow{
+		display: none;
 	}
 }
