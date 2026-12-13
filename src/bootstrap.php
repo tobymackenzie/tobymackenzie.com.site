@@ -8,6 +8,8 @@ date_default_timezone_set('America/New_York');
 const APP_DIR = __DIR__ . '/..';
 require(APP_DIR . '/vendor/autoload.php');
 //--build app
+//-# must be declared global for PHPUnit > 9
+global $app;
 $app = new App([
 	'bundles'=> [
 		'Symfony\Bundle\FrameworkBundle\FrameworkBundle',

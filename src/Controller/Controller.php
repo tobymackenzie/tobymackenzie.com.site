@@ -26,7 +26,7 @@ class Controller extends Base{
 		$request = $this->requestStack->getMainRequest();
 		return $this->views->getDocData($request, $parameters);
 	}
-	public function renderPage($view, array $parameters = [], Response $response = null){
+	public function renderPage($view, array $parameters = [], ?Response $response = null){
 		$response = parent::renderPage($view, $parameters, $response);
 		return $response;
 	}

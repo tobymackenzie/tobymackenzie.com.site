@@ -8,6 +8,12 @@ use TJM\WikiSite\Event\ViewDataEvent;
 
 class ViewDataListener{
 	const SUPPORTED_FORMATS = [null, 'html', 'md', 'txt', 'xhtml'];
+	protected string $canonicalHost;
+	protected string $host;
+	protected RequestStack $requestStack;
+	protected RouterInterface $router;
+	protected Views $viewService;
+	protected array $wraps;
 	static protected array $formats = [
 		[
 			'name'=> 'html',
@@ -22,8 +28,6 @@ class ViewDataListener{
 			'type'=> 'text/plain',
 		],
 	];
-	protected RequestStack $requestStack;
-	protected Views $viewService;
 	public function __construct(
 		RequestStack $requestStack,
 		RouterInterface $router,
@@ -97,7 +101,7 @@ class ViewDataListener{
 		$data = $this->getDocData($request, $data);
 		$event->setData($data);
 	}
-	public function getDocData(Request $request = null, array $data = []){
+	public function getDocData(?Request $request = null, array $data = []){
 		if(!isset($data["doc"])){
 			$data["doc"] = [];
 		}
