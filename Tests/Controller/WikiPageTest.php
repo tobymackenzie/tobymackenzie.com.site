@@ -1,9 +1,10 @@
 <?php
 namespace PublicApp\Tests\Controller;
-
+use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 class WikiPageTest extends WebTestCase{
+	#[DataProvider('getSimplePageActions')]
 	/**
 	* @dataProvider getSimplePageActions
 	*/
@@ -46,7 +47,7 @@ class WikiPageTest extends WebTestCase{
 	// protected function getRequestHost($client){
 	// 	return $client->getContainer()->getParameter('public.host');
 	// }
-	public function getSimplePageActions(){
+	static public function getSimplePageActions(){
 		return [
 			['/']
 			,['/about']

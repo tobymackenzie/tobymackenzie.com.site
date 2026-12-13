@@ -1,9 +1,10 @@
 <?php
 namespace PublicApp\Tests\Controller;
-
+use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 class MetaControllerTest extends WebTestCase{
+	#[DataProvider('getUppercaseNonRedirects')]
 	/**
 	* @dataProvider getUppercaseNonRedirects
 	*/
@@ -13,6 +14,7 @@ class MetaControllerTest extends WebTestCase{
 		$this->assertEquals(404, $client->getResponse()->getStatusCode(), 'Status code should be 404 for request ' . $path);
 		$this->assertTrue(!$client->getResponse()->isRedirection(), 'Request ' . $path . ' should not be redirection');
 	}
+	#[DataProvider('getUppercaseRedirects')]
 	/**
 	* @dataProvider getUppercaseRedirects
 	*/
@@ -26,14 +28,14 @@ class MetaControllerTest extends WebTestCase{
 	/*=====
 	==data
 	=====*/
-	public function getUppercaseNonRedirects(){
+	static public function getUppercaseNonRedirects(){
 		return [
 			['/Abutt']
 			,['/wEb-DaVe']
 			,['/INDEXxx.txt']
 		];
 	}
-	public function getUppercaseRedirects(){
+	static public function getUppercaseRedirects(){
 		return [
 			['/About']
 			,['/aBout']
