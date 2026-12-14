@@ -29,7 +29,7 @@ class WebDiffCommand extends Command{
 		$response = $app->getResponse($input->getArgument('pathB'));
 		file_put_contents($outB, (string) $response);
 		//-! maybe use symfony process instead of passthru() to get testable output and possibly smarter color handling, etc
-		if(`which git`){
+		if(shell_exec('which git')){
 			passthru("git diff " . $input->getOption('opts') . " --no-index --color=always -w {$outA} {$outB}");
 		}else{
 			passthru("diff " . $input->getOption('opts') . " {$outA} {$outB}");

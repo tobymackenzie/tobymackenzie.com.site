@@ -167,10 +167,10 @@ class Build{
 	/*=====
 	==css
 	=====*/
-	public function buildCSS($dist = 'public', $force = false, OutputInterface $output = null){
-		if(`which sassc`){
+	public function buildCSS($dist = 'public', $force = false, ?OutputInterface $output = null){
+		if(shell_exec('which sassc')){
 			$sassBin = 'sassc';
-		}elseif(`which sass`){
+		}elseif(shell_exec('which sass')){
 			$sassBin = 'sass';
 		}else{
 			throw new Exception("No sass command found on shell path.");
@@ -180,7 +180,7 @@ class Build{
 		}else{
 			$sassBin .= " --line-numbers";
 		}
-		if(`which postcss`){
+		if(shell_exec('which postcss')){
 			$postCSSBin = "postcss --config . --no-map";
 		}else{
 			$postCSSBin = null;
@@ -257,7 +257,7 @@ class Build{
 	/*=====
 	==js
 	=====*/
-	public function buildJS($compiler = 'rollup', $dist = 'dev', $force = false, OutputInterface $output = null){
+	public function buildJS($compiler = 'rollup', $dist = 'dev', $force = false, ?OutputInterface $output = null){
 		$src = $this->getScriptsPath();
 		$dest = $this->getScriptsDistPath($dist);
 		if($dist === 'dev'){
@@ -318,7 +318,7 @@ class Build{
 	/*=====
 	==pages
 	=====*/
-	public function buildStaticPages($dist = 'public', ?array $newPaths = null, $force = false, OutputInterface $output = null){
+	public function buildStaticPages($dist = 'public', ?array $newPaths = null, $force = false, ?OutputInterface $output = null){
 		global $app;
 		//--no static for dev site
 		if($dist === 'dev'){
