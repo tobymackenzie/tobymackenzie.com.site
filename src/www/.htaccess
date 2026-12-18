@@ -91,6 +91,7 @@ Header setifempty X-Xss-Protection "1; mode=block" "expr=%{CONTENT_TYPE} =~ /htm
 	RewriteRule ^/?blog/tag/idea/?$ /blog/tag/ideas [L,QSA,R=301]
 	RewriteCond %{ENV:TMWEB_SITE} public
 	RewriteRule ^/?blog/2020/12/06/ive-got-home-internet-again /blog/2020/12/06/home-internet-again  [L,QSA,R=301]
+	RewriteRule ^/?blog/2004/03/31/waste-recycling-2 /blog/2004/03/31/waste-recycling [L,QSA,R=301]
 	##==fix urls
 	##--wrong case
 	RewriteCond %{ENV:TMWEB_SITE} public
