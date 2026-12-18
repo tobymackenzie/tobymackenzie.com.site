@@ -22,7 +22,7 @@ class BuildCommand extends Command{
 		$this->buildService = $buildService;
 		parent::__construct();
 	}
-	protected function configure(){
+	protected function configure(): void{
 		$aliases = [];
 		foreach(static::TASKS as $task){
 			$aliases[] = 'build:' . $task;
