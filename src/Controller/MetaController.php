@@ -217,16 +217,12 @@ class MetaController extends Controller{
 							,'url'=> '/blog/category/toby'
 						]
 						,[
-							'label'=> 'Computers & Tech'
+							'label'=> 'Computers &c.'
 							,'url'=> '/blog/category/computer'
 						]
 						,[
-							'label'=> 'Thoughts & Ideas'
+							'label'=> 'Thoughts'
 							,'url'=> '/blog/category/ideas'
-						]
-						,[
-							'label'=> 'Et Cetera'
-							,'url'=> '/blog/category/et-cetera'
 						]
 						// ,[
 							// 'label'=> 'Search blog'
