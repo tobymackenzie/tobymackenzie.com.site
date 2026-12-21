@@ -7,7 +7,6 @@
 	@extend %mainItemLayout;
 	.more-link{
 		@extend %blockMargin;
-		display: table;
 		&:before{
 			content: '…';
 			@include mq('print'){

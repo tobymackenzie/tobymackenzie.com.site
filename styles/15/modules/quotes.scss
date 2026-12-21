@@ -11,16 +11,14 @@ blockquote{
 	position: relative;
 	&:after, &:before{
 		@extend %font-bold;
-		color: rgba(map-get($colors, strong), 0.6);
-		color: #{rgba(var(--strongFG), 0.6)};
-		font-size: 2em;
+		font-size: 2.3em;
 		line-height: 1;
+		opacity: 0.75;
 	}
 	&:after{
 		content: "”";
 		display: inline-block;
 		height: 0;
-		left: 0.1em;
 		line-height: 0;
 		position: relative;
 		top: 0.9em;
@@ -28,9 +26,9 @@ blockquote{
 	}
 	&:before{
 		content: "“";
-		left: 0.3em;
+		left: 0.1em;
 		position: absolute;
-		top: 0.2em;
+		top: 0.3em;
 	}
 	//--make more friendly to markdown blockquotes which have a single `<p>` for one line quotes
 	&:has(:only-child)::after{

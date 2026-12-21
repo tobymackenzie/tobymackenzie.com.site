@@ -54,7 +54,7 @@
 %mainItemContentLayout{
 	@extend %block;
 	* + &{
-		@include remFallback('margin-top', 25);
+		@include remFallback('margin-top', 16);
 	}
 }
 %mainItemHeaderLayout{

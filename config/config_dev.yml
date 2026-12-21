@@ -39,9 +39,6 @@ services:
      -
       assetLinks:
         -
-          dest: 'fonts'
-          src: 'assets/fonts/*'
-        -
           dest: 'grunge-pattern.png'
           src: 'assets/grunge-pattern.png'
         -
@@ -53,6 +50,8 @@ services:
       assetsRoot: '%assets.web_root%'
       buildPath: '%build.path%'
       canonicalHost: '%public.canonical_host%'
+      fonts:
+        - 'node_modules/@kaBeech/serious-shanns/SeriousShanns/otf'
       projectPath: '%kernel.root_dir%'
       router: '@router'
       svgDefaults:

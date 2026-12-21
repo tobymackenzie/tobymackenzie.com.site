@@ -3,6 +3,7 @@
 	,"dependencies": {
 		"fontawesome": "https://github.com/FortAwesome/Font-Awesome.git#semver:^5"
 		,"icomoon": "https://github.com/Keyamoon/IcoMoon-Free"
+		,"@kaBeech/serious-shanns": "https://github.com/kaBeech/serious-shanns"
 		,"@primer/octicons": "^10"
 		,"prismjs": "^1.29"
 		,"@tobymackenzie/ghosts": "https://github.com/tobymackenzie/ghosts.js"

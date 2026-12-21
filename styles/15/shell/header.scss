@@ -68,7 +68,7 @@ a--logo{
 	background: var(--chromeHeaderBG);
 
 	@include supports('tiny'){
-		margin-left: -0.3em;
+		margin-left: -0.5em;
 		padding: 0 0.3em;
 		position: absolute; position: fixed;
 		//--position seems to be off a bit for some reason when fixed
