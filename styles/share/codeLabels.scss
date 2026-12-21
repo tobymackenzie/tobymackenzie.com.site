@@ -1,7 +1,7 @@
 @mixin codeLabels(
 	$bg: 'black',
 	$fg: '#ccc',
-	$indent: -5.9em,
+	$indent: -10ch,
 	$left: 0,
 	$position: sticky,
 	$postContent: null,
