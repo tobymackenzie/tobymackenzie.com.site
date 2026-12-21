@@ -23,6 +23,8 @@ class Build{
 	protected string $buildPath = 'dist';
 	protected string $canonicalHost;
 	protected $assetsRoot = '/_assets';
+	protected array $fonts = [];
+	protected string $fontsDest = 'fonts';
 	protected $projectPath;
 	protected ?RouterInterface $router = null;
 	protected $scriptsPath = 'scripts';
@@ -92,6 +94,35 @@ class Build{
 			passthru("rm -r " . escapeshellarg($cache));
 		}
 		return false;
+	}
+	protected function buildFont(string $src, string $dist = 'public', bool $force = false){
+		$distPath = $this->getFontsDistPath($dist);
+		if(!file_exists($distPath)){
+			exec("mkdir -p {$distPath}");
+		}
+		$dest = $this->getFontsDistPath($dist) . '/' . pathinfo($src, PATHINFO_FILENAME) . '.woff2';
+		if($force || !file_exists($dest)){
+			exec("fontforge -lang=ff -c 'Open(\$1); Generate(\$2);' {$src} {$dest}\n");
+		}
+		return $dest;
+	}
+	public function buildFonts($dist = 'public', $force = false, ?OutputInterface $output = null){
+		if($this->fonts){
+			$built = [];
+			foreach($this->fonts as $font){
+				$fullPath = substr($font, 0, 1) === '/' ? $font : $this->projectPath . '/' . $font;
+				if(is_dir($fullPath)){
+					foreach(glob($fullPath . '/*.*') as $sFont){
+						$built[] = $this->buildFont($sFont, $dist, $force);
+					}
+				}elseif(file_exists($fullPath)){
+					$built[] = $this->buildFont($fullPath, $dist, $force);
+				}elseif($output){
+					$output->writeln("Font {$font} not found at path {$path}.");
+				}
+			}
+			//-! remove fonts not in the built array
+		}
 	}
 	public function buildSvgs($dist = 'public', $force = false){
 		if($this->svgs){
@@ -577,6 +608,9 @@ class Build{
 			$dist = 'public';
 		}
 		return $this->buildPath . '/' . $dist;
+	}
+	public function getFontsDistPath($dist = 'public'){
+		return $this->getAssetsDest($dist) . '/' . $this->fontsDest;
 	}
 	public function getSvgDistPath($dist = 'public'){
 		return $this->getAssetsDest($dist) . '/' . $this->svgsDest;

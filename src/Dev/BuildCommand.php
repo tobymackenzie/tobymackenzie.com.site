@@ -13,6 +13,7 @@ class BuildCommand extends Command{
 		'assets',
 		'clear',
 		'css',
+		'fonts',
 		'js',
 		'static',
 		'svg',
@@ -44,7 +45,7 @@ class BuildCommand extends Command{
 		$paths = $input->getOption('paths');
 		if(count($command) === 1){
 			if(empty($tasks)){
-				$tasks = ['assets', 'css', 'js', 'static', 'webroot', 'svg'];
+				$tasks = ['assets', 'css', 'fonts', 'js', 'static', 'webroot', 'svg'];
 			}
 		}else{
 			array_unshift($tasks, $command[1]);
@@ -59,6 +60,9 @@ class BuildCommand extends Command{
 				break;
 				case 'css':
 					$this->buildService->buildCSS($input->getOption('dist'), $force, $output);
+				break;
+				case 'fonts':
+					$this->buildService->buildFonts($input->getOption('dist'), $force, $output);
 				break;
 				case 'js':
 					$this->buildService->buildJS(null, $input->getOption('dist'), $force, $output);
