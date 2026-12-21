@@ -95,6 +95,39 @@ class Build{
 		}
 		return false;
 	}
+	public function installDependencies(bool $force = false, ?OutputInterface $output = null){
+		if($force || !is_dir($this->projectPath . '/node_modules')){
+			if($output){
+				$output->writeln('Installing build dependencies');
+			}
+			$binOpts = ['yarn', 'yarnpkg', 'pnpm', 'npm'];
+			foreach($binOpts as $tryBin){
+				if(shell_exec('which ' . $tryBin)){
+					$bin = $tryBin;
+					break;
+				}
+			}
+			if(!isset($bin)){
+				if($output){
+					$output->error('Installing dependencies requires yarn or similar known package manager');
+				}
+				return false;
+			}
+			$startPath = realpath(getcwd());
+			$inPath = realpath($this->projectPath);
+			$cd = false;
+			if($startPath !== $inPath){
+				chdir($inPath);
+				$cd = true;
+			}
+			exec($bin . ' install');
+			if($cd){
+				chdir($startPath);
+			}
+		}elseif($output){
+			$output->writeln('Dependencies already installed.  Update with -f');
+		}
+	}
 	protected function buildFont(string $src, string $dist = 'public', bool $force = false){
 		$distPath = $this->getFontsDistPath($dist);
 		if(!file_exists($distPath)){
