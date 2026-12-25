@@ -383,7 +383,7 @@ class Build{
 	==pages
 	=====*/
 	public function buildStaticPages($dist = 'public', ?array $newPaths = null, $force = false, ?OutputInterface $output = null){
-		global $app;
+		$app = TMSite::getApp();
 		//--no static for dev site
 		if($dist === 'dev'){
 			return false;
@@ -612,7 +612,7 @@ class Build{
 		return new Crawler([
 			// 'client'=> 'php ' . __DIR__ . '/../bin/console web:request',
 			'client'=> function($path) use($host){
-				global $app;
+				$app = TMSite::getApp();
 				$syResponse = $app->getResponse(Request::create($path, 'GET', [], [], [], [
 					'HTTP_HOST'=> $host,
 					'HTTPS'=> 'on',

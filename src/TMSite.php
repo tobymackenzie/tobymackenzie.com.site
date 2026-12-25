@@ -1,8 +1,11 @@
 <?php
 namespace PublicApp;
 use TJM\Files\Files;
+use TJM\SyWeb\App;
+
 class TMSite{
 	static protected $isBuild = false;
+	static protected App $app;
 
 	//==build
 	//-# settings that need to be accessed in multiple places for dev but also accessed in prod without loading dev classes
@@ -56,5 +59,37 @@ class TMSite{
 			echo "cloning site data\n";
 			passthru("git clone https://github.com/tobymackenzie/tobymackenzie.com.data.git {$dataPath}");
 		}
+	}
+
+	//==boot
+	static public function getApp(): App{
+		if(empty(self::$app)){
+			//--set our timezone for this request only, unsure if ini would cause problems elsewhere
+			date_default_timezone_set('America/New_York');
+			//--build app
+			//-# must be declared global for PHPUnit > 9
+			global $app;
+			$app = new App([
+				'bundles'=> [
+					'Symfony\Bundle\FrameworkBundle\FrameworkBundle',
+					'Symfony\Bundle\TwigBundle\TwigBundle',
+					'Symfony\Bundle\MonologBundle\MonologBundle',
+					'TJM\SySite\TJMSySiteBundle',
+					'TJM\WikiBlog\TJMWikiBlogBundle',
+					'TJM\WikiSiteBundle\TJMWikiSiteBundle',
+					'Symfony\Bundle\DebugBundle\DebugBundle'=> ['dev', 'test'],
+					'Symfony\Bundle\WebProfilerBundle\WebProfilerBundle'=> ['dev', 'test'],
+				],
+				'paths'=> [
+					'app'=> APP_DIR,
+					'project'=> APP_DIR,
+				],
+			]);
+			if(getenv('TMWEB_DEV')){
+				$app->setEnvironment('dev');
+			}
+			self::$app = $app;
+		}
+		return self::$app;
 	}
 }

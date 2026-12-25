@@ -1,5 +1,6 @@
 <?php
 namespace PublicApp\Command;
+use PublicApp\TMSite;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
@@ -17,8 +18,8 @@ class WebRequestCommand extends Command{
 		;
 	}
 	protected function execute(InputInterface $input, OutputInterface $output): int{
-		global $app;
 		//--need clean output
+		$app = TMSite::getApp();
 		$app->setEnvironment('prod');
 		$app->setKernel($app->createKernel());
 		$response = $app->getResponse($input->getArgument('path'));
