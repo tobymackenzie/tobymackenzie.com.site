@@ -3,7 +3,7 @@ parameters:
   build.path: '%kernel.project_dir%/dist'
   data.path: '%kernel.project_dir%/data'
   data_content.path: '%data.path%/content'
-  kernel.root_dir: !php/const PublicApp\APP_DIR
+  kernel.root_dir: !php/const PublicApp\TMSite::PATH
   scripts.path: '%kernel.project_dir%/scripts'
 
 imports:

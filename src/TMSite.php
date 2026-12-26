@@ -4,6 +4,7 @@ use TJM\Files\Files;
 use TJM\SyWeb\App;
 
 class TMSite{
+	const PATH = __DIR__ . '/..';
 	static protected $isBuild = false;
 	static protected App $app;
 
@@ -81,8 +82,8 @@ class TMSite{
 					'Symfony\Bundle\WebProfilerBundle\WebProfilerBundle'=> ['dev', 'test'],
 				],
 				'paths'=> [
-					'app'=> APP_DIR,
-					'project'=> APP_DIR,
+					'app'=> self::PATH,
+					'project'=> self::PATH,
 				],
 			]);
 			if(getenv('TMWEB_DEV')){
