@@ -68,8 +68,6 @@ class TMSite{
 			//--set our timezone for this request only, unsure if ini would cause problems elsewhere
 			date_default_timezone_set('America/New_York');
 			//--build app
-			//-# must be declared global for PHPUnit > 9
-			global $app;
 			$app = new App([
 				'bundles'=> [
 					'Symfony\Bundle\FrameworkBundle\FrameworkBundle',
@@ -86,6 +84,10 @@ class TMSite{
 					'project'=> self::PATH,
 				],
 			]);
+			if(defined('PHPUNIT_COMPOSER_INSTALL')){
+				//-# must be declared global for PHPUnit > 9
+				$GLOBALS['app'] = $app;
+			}
 			if(getenv('TMWEB_DEV')){
 				$app->setEnvironment('dev');
 			}
