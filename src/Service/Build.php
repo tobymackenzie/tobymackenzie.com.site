@@ -75,6 +75,12 @@ class Build{
 						Files::symlinkRelativelySafely($at, $from);
 					}
 				}
+
+				//-!! "building" media via symlink, but this isn't a good place to put this.  How was this working before now?
+				if(empty($this->wikiSite)){
+					$this->wikiSite = TMSite::getApp()->getKernel()->getContainer()->get(WikiSite::class);
+				}
+				Files::symlinkRelativelySafely($this->getDistPath() . '/blog/media', $this->wikiSite->getWiki()->getPath() . '/blog/media');
 			}
 		}
 	}
