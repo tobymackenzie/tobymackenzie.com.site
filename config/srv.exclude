@@ -13,6 +13,7 @@ caches/
 /dist/dev/
 /dist/public/_assets/icons/
 /dist/short/_dev.php
+/node_modules/.ignored
 /node_modules/@primer
 /node_modules/@rollup
 /node_modules/@types
