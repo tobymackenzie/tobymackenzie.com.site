@@ -417,7 +417,8 @@ class Build{
 			$paths = [];
 			$wikiPath = $this->wikiSite->getWiki()->getPath();
 			if(empty($newPaths)){
-				$newPaths = shell_exec('find ' . escapeshellarg($wikiPath) . ' -not -path "*/blog/drafts/*" -not -path "*/examples/*"  -not -path "*/ideas/drafts/*" -type f -not -name ".*" -newer ' . escapeshellarg($this->getStaticCacheLastPath($dist)));
+				//-!! media ignored because it is symlinked in assets, but that will likely change at some point
+				$newPaths = shell_exec('find ' . escapeshellarg($wikiPath) . ' -not -path "*/blog/drafts/*" -not -path "*/blog/media/*" -not -path "*/examples/*"  -not -path "*/ideas/drafts/*" -type f -not -name ".*" -newer ' . escapeshellarg($this->getStaticCacheLastPath($dist)));
 				if($newPaths && trim($newPaths)){
 					$newPaths = explode("\n", trim($newPaths));
 					//--only build this if less than limit
