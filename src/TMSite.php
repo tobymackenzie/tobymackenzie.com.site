@@ -75,7 +75,6 @@ class TMSite{
 					'TJM\WikiSiteBundle\TJMWikiSiteBundle',
 				],
 				'paths'=> [
-					'app'=> self::PATH,
 					'project'=> self::PATH,
 				],
 			]);
