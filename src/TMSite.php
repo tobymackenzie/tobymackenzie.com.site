@@ -65,23 +65,19 @@ class TMSite{
 	//==boot
 	static public function getApp(): App{
 		if(empty(self::$app)){
-			//--set our timezone for this request only, unsure if ini would cause problems elsewhere
-			date_default_timezone_set('America/New_York');
 			//--build app
-			$app = App::create([
+			self::$app = App::create([
 				'bundles'=> [
 					'@standard',
 					'TJM\WikiBlog\TJMWikiBlogBundle',
 					'TJM\WikiSiteBundle\TJMWikiSiteBundle',
 				],
+				'env'=> (getenv('TMWEB_DEV') ? 'dev' : null),
 				'paths'=> [
 					'project'=> self::PATH,
 				],
+				'timezone'=> 'America/New_York',
 			]);
-			if(getenv('TMWEB_DEV')){
-				$app->setEnvironment('dev');
-			}
-			self::$app = $app;
 		}
 		return self::$app;
 	}
