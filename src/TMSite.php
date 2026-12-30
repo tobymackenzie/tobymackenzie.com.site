@@ -70,14 +70,9 @@ class TMSite{
 			//--build app
 			$app = App::create([
 				'bundles'=> [
-					'Symfony\Bundle\FrameworkBundle\FrameworkBundle',
-					'Symfony\Bundle\TwigBundle\TwigBundle',
-					'Symfony\Bundle\MonologBundle\MonologBundle',
-					'TJM\SySite\TJMSySiteBundle',
+					'@standard',
 					'TJM\WikiBlog\TJMWikiBlogBundle',
 					'TJM\WikiSiteBundle\TJMWikiSiteBundle',
-					'Symfony\Bundle\DebugBundle\DebugBundle'=> ['dev', 'test'],
-					'Symfony\Bundle\WebProfilerBundle\WebProfilerBundle'=> ['dev', 'test'],
 				],
 				'paths'=> [
 					'app'=> self::PATH,
