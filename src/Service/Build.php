@@ -401,11 +401,9 @@ class Build{
 		if($app->getEnvironment() !== 'prod'){
 			$origEnv = $app->getEnvironment();
 			$origKernel = $app->getKernel();
-			$app->setEnvironment('prod');
-			$app->setKernel($app->createKernel());
-			$kernel = $app->getKernel();
-			$kernel->boot();
-			$this->wikiSite = $kernel->getContainer()->get(WikiSite::class);
+			$app->recreateKernel(['environment'=> 'prod']);
+			$app->getKernel()->boot();
+			$this->wikiSite = $app->getService(WikiSite::class);
 		}
 
 		//--check for changed files since last build via cache, unless forcing

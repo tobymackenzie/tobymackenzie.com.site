@@ -23,8 +23,7 @@ class WebDiffCommand extends Command{
 		$outB = __DIR__ . '/' . $date . 'B';
 		//--need clean output
 		$app = TMSite::getApp();
-		$app->setEnvironment('prod');
-		$app->setKernel($app->createKernel());
+		$app->recreateKernel(['environment'=> 'prod']);
 		$response = $app->getResponse($input->getArgument('pathA'));
 		file_put_contents($outA, (string) $response);
 		$response = $app->getResponse($input->getArgument('pathB'));

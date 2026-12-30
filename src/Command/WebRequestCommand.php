@@ -20,8 +20,7 @@ class WebRequestCommand extends Command{
 	protected function execute(InputInterface $input, OutputInterface $output): int{
 		//--need clean output
 		$app = TMSite::getApp();
-		$app->setEnvironment('prod');
-		$app->setKernel($app->createKernel());
+		$app->recreateKernel(['environment'=> 'prod']);
 		$response = $app->getResponse($input->getArgument('path'));
 		$out = $input->getOption('out');
 		switch(strtolower($out)){
