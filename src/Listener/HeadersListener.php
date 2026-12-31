@@ -27,16 +27,6 @@ class HeadersListener{
 		// 	}
 		// }
 
-		if(!$headers->has('X-Cetera')){
-			$headers->set('X-Cetera', 'bxln2ho3');
-		}
-
-		//--tell browser to keep using https for all requests to the domain
-		if($request->getScheme() === 'https'){
-			if(!$headers->has('Strict-Transport-Security')){
-				$headers->set('Strict-Transport-Security', 'max-age=' . ($this->env === 'dev' ? '10' : '2592000'));
-			}
-		}
 
 		if(in_array($request->get('_route'), ['public_home', 'public_home_formatted', 'public_page', 'public_page_formatted'])){
 			//--set cache headers
@@ -59,17 +49,34 @@ class HeadersListener{
 				}
 				$headers->set($cspHeader, "default-src {$defaultSrc}; frame-src www.youtube.com;img-src 'self' data:;block-all-mixed-content");
 			}
+		}
 
-			//--block iframes from showing site, except from our domain.  helps prevent clickjacking
-			//-@ https://scotthelme.co.uk/hardening-your-http-response-headers/#x-frame-options
-			if(!$headers->has('X-Frame-Options')){
-				$headers->set('X-Frame-Options', 'sameorigin');
+		//--certain headers sent by htaccess, so only send if not run by Apache
+		$srv = $_SERVER['SERVER_SOFTWARE'] ?? '?';
+		if(stripos($srv, 'apache') === false){
+			if(!$headers->has('X-Cetera')){
+				$headers->set('X-Cetera', 'bxln2ho3');
 			}
 
-			//--force enable xss protection and block rendering of page if attack detected.  IE and Chrome.  may not be necessary, since the default behavior should be satisfactory
-			//-@ https://scotthelme.co.uk/hardening-your-http-response-headers/#x-xss-protection
-			if(!$headers->has('X-Xss-Protection')){
-				$headers->set('X-Xss-Protection', '1; mode=block');
+			//--tell browser to keep using https for all requests to the domain
+			if($request->getScheme() === 'https'){
+				if(!$headers->has('Strict-Transport-Security')){
+					$headers->set('Strict-Transport-Security', 'max-age=' . ($this->env === 'dev' ? '10' : '2592000'));
+				}
+			}
+
+			if($request->getRequestFormat() === 'html' || $request->getRequestFormat() === 'xhtml'){
+				//--block iframes from showing site, except from our domain.  helps prevent clickjacking
+				//-@ https://scotthelme.co.uk/hardening-your-http-response-headers/#x-frame-options
+				if(!$headers->has('X-Frame-Options')){
+					$headers->set('X-Frame-Options', 'sameorigin');
+				}
+
+				//--force enable xss protection and block rendering of page if attack detected.  IE and Chrome.  may not be necessary, since the default behavior should be satisfactory
+				//-@ https://scotthelme.co.uk/hardening-your-http-response-headers/#x-xss-protection
+				if(!$headers->has('X-Xss-Protection')){
+					$headers->set('X-Xss-Protection', '1; mode=block');
+				}
 			}
 		}
 	}
