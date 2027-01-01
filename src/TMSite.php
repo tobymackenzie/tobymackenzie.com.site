@@ -20,21 +20,8 @@ class TMSite{
 	//==init
 	static public function init(){
 		//--config
-		$projectPath = realpath(__DIR__ . '/..');
+		$projectPath = realpath(self::PATH);
 		$autoloadPath = $projectPath . '/vendor/autoload.php';
-
-		//--make sure we have var folders
-		foreach([
-			'var',
-			'var/cache',
-			'var/logs',
-		] as $dir){
-			$path = $projectPath . '/' . $dir;
-			if(!file_exists($path)){
-				echo "making var directory: {$path}\n";
-				passthru('mkdir ' . $path);
-			}
-		}
 
 		//--make sure we have vendors installed
 		if(!file_exists($autoloadPath)){
@@ -53,13 +40,40 @@ class TMSite{
 				throw new Exception("Installing project dependencies failed");
 			}
 		}
+	}
+	static public function postComposer(){
+		$projectPath = realpath(self::PATH);
 
-		$dataPath = $projectPath . '/data';
+		//--make sure we have dist and var folders, needed for composer post scripts
+		foreach([
+			'dist',
+			'dist/public',
+			'var',
+			'var/cache',
+			'var/logs',
+		] as $dir){
+			$path = $projectPath . '/' . $dir;
+			if(!file_exists($path)){
+				echo "making directory: {$path}\n";
+				passthru('mkdir ' . $path);
+			}
+		}
+
 		//--make sure we have data folder
+		$dataPath = $projectPath . '/data';
 		if(!file_exists($dataPath)){
 			echo "cloning site data\n";
 			passthru("git clone https://github.com/tobymackenzie/tobymackenzie.com.data.git {$dataPath}");
 		}
+
+		//--clear cache
+		echo "clearing cache\n";
+		exec("bin/public cache:clear --env prod");
+		exec("bin/public cache:clear");
+
+		//--install bundle assets
+		echo "installing bundle assets\n";
+		exec("bin/public assets:install --symlink --relative dist/public");
 	}
 
 	//==boot
@@ -80,5 +94,15 @@ class TMSite{
 			]);
 		}
 		return self::$app;
+	}
+
+	//==profiling
+	static protected int $time;
+	static public function time($message){
+		$time = time() - static::$time;
+		echo "$message ({$time})\n";
+	}
+	static public function timeStart(){
+		static::$time = time();
 	}
 }
